@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding - RITA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=15">
+</head>
+<body class="auth-page">
+    <div class="aurora"><span></span><span></span><span></span></div>
+    <div class="auth-container">
+        <div class="auth-card onboarding-card">
+            <h1 class="auth-logo"><span data-logo></span>rita</h1>
+
+            <div class="wizard-progress"><div class="wizard-progress-fill" id="wizProgress"></div></div>
+            <div class="wizard-count" id="wizCount">Step 1 of 3</div>
+
+            <section class="wstep active" data-step="0">
+                <h2>Tell RITA about you</h2>
+                <p class="wizard-sub">Used once to calculate your daily calorie and protein goals.</p>
+
+                <div class="form-group">
+                    <label for="weight">Weight</label>
+                    <div class="num-field"><button type="button" class="step-btn" data-step="-0.5" aria-label="decrease">−</button><input type="number" id="weight" placeholder="70" min="30" max="350" step="any"><span class="unit">kg</span><button type="button" class="step-btn" data-step="0.5" aria-label="increase">+</button></div>
+                </div>
+                <div class="form-group">
+                    <label for="height">Height</label>
+                    <div class="num-field"><button type="button" class="step-btn" data-step="-1" aria-label="decrease">−</button><input type="number" id="height" placeholder="175" min="100" max="250" step="any"><span class="unit">cm</span><button type="button" class="step-btn" data-step="1" aria-label="increase">+</button></div>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <div class="num-field"><button type="button" class="step-btn" data-step="-1" aria-label="decrease">−</button><input type="number" id="age" placeholder="30" min="13" max="120" step="any"><span class="unit">yrs</span><button type="button" class="step-btn" data-step="1" aria-label="increase">+</button></div>
+                </div>
+                <div class="form-group">
+                    <label>Biological sex <span class="label-hint">(for the BMR formula)</span></label>
+                    <div class="gender-pills" id="genderPills">
+                        <button type="button" class="gender-pill" data-gender="male">Male</button>
+                        <button type="button" class="gender-pill" data-gender="female">Female</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="wstep" data-step="1">
+                <h2>How active are you?</h2>
+                <p class="wizard-sub">This turns your base metabolism into a realistic calorie goal.</p>
+                <div class="choice-cards" id="activityCards">
+                    <button type="button" class="choice-card" data-activity="sedentary">
+                        <span class="choice-emoji">🪑</span>
+                        <span class="choice-name">Sedentary</span>
+                        <span class="choice-desc">Desk life, little exercise</span>
+                    </button>
+                    <button type="button" class="choice-card" data-activity="light">
+                        <span class="choice-emoji">🚶</span>
+                        <span class="choice-name">Lightly active</span>
+                        <span class="choice-desc">Exercise 1-3 days a week</span>
+                    </button>
+                    <button type="button" class="choice-card" data-activity="moderate">
+                        <span class="choice-emoji">🏃</span>
+                        <span class="choice-name">Moderately active</span>
+                        <span class="choice-desc">Exercise 3-5 days a week</span>
+                    </button>
+                    <button type="button" class="choice-card" data-activity="very">
+                        <span class="choice-emoji">🔥</span>
+                        <span class="choice-name">Very active</span>
+                        <span class="choice-desc">Training 6-7 days a week</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="wstep" data-step="2">
+                <h2>Your daily plan</h2>
+                <p class="wizard-sub">Calculated with the Mifflin-St Jeor equation × your activity. Tweak it anytime, or just tell RITA.</p>
+                <div class="plan-cards">
+                    <div class="plan-card">
+                        <div class="plan-value" id="planCalories">–</div>
+                        <div class="plan-label">calories / day</div>
+                    </div>
+                    <div class="plan-card">
+                        <div class="plan-value"><span id="planProtein">–</span>g</div>
+                        <div class="plan-label">protein / day</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="waterGoal">Daily water goal</label>
+                    <div class="num-field"><button type="button" class="step-btn" data-step="-250" aria-label="decrease">−</button><input type="number" id="waterGoal" min="500" max="15000" step="any" value="2000"><span class="unit">ml</span><button type="button" class="step-btn" data-step="250" aria-label="increase">+</button></div>
+                </div>
+            </section>
+
+            <div id="onboardingError" class="error-message"></div>
+
+            <div class="form-actions wizard-nav">
+                <button type="button" id="backButton" class="btn-secondary" hidden>Back</button>
+                <button type="button" id="nextButton" class="btn-primary" disabled>Next</button>
+            </div>
+            <p class="auth-link"><a href="#" id="skipLink">Skip for now</a></p>
+        </div>
+    </div>
+    <script src="/static/ui.js?v=15"></script>
+    <script src="/static/onboarding.js?v=15"></script>
+</body>
+</html>

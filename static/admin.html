@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evals - RITA Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=15">
+</head>
+<body class="app-page">
+    <div class="aurora"><span></span><span></span><span></span></div>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title"><span data-logo></span> rita <span class="admin-badge">admin</span></h1>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="admin-container">
+                <div class="stats-card">
+                    <h2>Agent Eval Suite</h2>
+                    <p class="admin-sub">Runs every eval case against the live model and prompt, checks the agent
+                    picks the right tool with sane arguments. Costs about 2 cents per run.</p>
+
+                    <div class="admin-controls">
+                        <input type="password" id="adminPassword" placeholder="Admin password" autocomplete="off">
+                        <button type="button" id="runButton" class="btn-primary">Run evals</button>
+                    </div>
+                    <div id="adminError" class="error-message"></div>
+
+                    <div class="eval-summary" id="evalSummary" hidden>
+                        <div class="eval-score" id="evalScore">–</div>
+                        <div class="eval-meta" id="evalMeta"></div>
+                        <div class="eval-progress"><div class="eval-progress-fill" id="evalProgress"></div></div>
+                    </div>
+
+                    <div class="eval-results" id="evalResults"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/ui.js?v=15"></script>
+    <script src="/static/admin.js?v=15"></script>
+</body>
+</html>

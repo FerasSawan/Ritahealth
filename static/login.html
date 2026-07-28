@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - RITA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=15">
+</head>
+<body class="auth-page">
+    <div class="aurora"><span></span><span></span><span></span></div>
+    <div class="auth-container">
+        <div class="auth-card welcome-card">
+            <div class="welcome-hero">
+                <span data-logo class="hero-logo"></span>
+                <h1>Welcome to <span class="brand">rita</span></h1>
+                <p class="welcome-tag">Your AI water &amp; nutrition buddy.<br>Just say what you ate, or snap a photo, and it's tracked.</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Your username" required autofocus autocapitalize="none" autocorrect="off" spellcheck="false">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Your password" required>
+                </div>
+                <div id="loginError" class="error-message"></div>
+                <button type="submit" class="btn-primary btn-block">Log in</button>
+            </form>
+
+            <p class="auth-link">
+                New here? <a href="/signup">Create an account</a>
+            </p>
+
+            <div class="welcome-feats">
+                <span>Chat logging</span><i></i><span>Photo meals</span><i></i><span>Daily coach</span>
+            </div>
+        </div>
+    </div>
+    <script src="/static/ui.js?v=15"></script>
+    <script src="/static/auth.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RITA - Health Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=16">
+</head>
+<body class="app-page">
+    <div class="aurora"><span></span><span></span><span></span></div>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title"><span data-logo></span> rita</h1>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <span class="streak-pill" id="streakPill" hidden><span class="streak-label">streak</span> <b id="streakDays">0</b></span>
+                        <a href="/stats" class="btn-logout">Stats</a>
+                        <a href="/account" class="btn-logout">Settings</a>
+                        <span id="userDisplayName">User</span>
+                        <button type="button" id="logoutButton" class="btn-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-strip" id="statsStrip" aria-hidden="true"></div>
+
+        <main class="app-main">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+                <div class="suggestion-chips" id="suggestionChips">
+                    <button type="button" class="chip" data-msg="What did I eat today?">What did I eat today?</button>
+                    <button type="button" class="chip" data-msg="How am I doing on my goals?">How am I doing?</button>
+                    <button type="button" class="chip" data-msg="How did I do this week?">My week</button>
+                </div>
+                <form class="chat-input-container" id="chatForm">
+                    <button type="button" id="photoButton" class="btn-photo" aria-label="Send a photo of your food" title="Snap your meal, RITA logs it">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </button>
+                    <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+                    <input type="text" id="messageInput" placeholder="Tell RITA what you ate or drank..." autocomplete="off" aria-label="Message">
+                    <button type="submit" id="sendButton" class="btn-send">Send</button>
+                </form>
+            </div>
+
+            <aside class="stats-panel" id="statsPanel">
+                <div class="stats-card">
+                    <h2>Water Today</h2>
+                    <div class="water-ring-wrap">
+                        <div class="water-glass" id="waterGlass" aria-hidden="true">
+                            <div class="glass-inner">
+                                <div class="pour"></div>
+                                <div class="liquid">
+                                    <svg class="wave" viewBox="0 0 200 20" preserveAspectRatio="none"><path fill="currentColor" d="M0 10 Q 25 0 50 10 T 100 10 T 150 10 T 200 10 V 22 H 0 Z"/></svg>
+                                    <svg class="wave wave-2" viewBox="0 0 200 20" preserveAspectRatio="none"><path fill="currentColor" d="M0 10 Q 25 20 50 10 T 100 10 T 150 10 T 200 10 V 22 H 0 Z"/></svg>
+                                    <div class="liquid-body"></div>
+                                </div>
+                            </div>
+                            <svg class="glass-outline" viewBox="0 0 110 140" preserveAspectRatio="none"><path d="M12 3 H98 L87 137 H23 Z" fill="none" stroke-linejoin="round"/></svg>
+                            <div class="glass-center">
+                                <div class="ring-value" id="waterPct">–</div>
+                                <div class="ring-label">of goal</div>
+                            </div>
+                        </div>
+                        <div class="water-meta">
+                            <div class="big" id="waterTotal">– ml</div>
+                            <div class="sub" id="waterRemaining">loading…</div>
+                        </div>
+                    </div>
+                    <div class="quick-add" id="quickAdd">
+                        <span class="quick-label">Quick add</span>
+                        <button type="button" class="chip water-chip" data-ml="250">+250</button>
+                        <button type="button" class="chip water-chip" data-ml="500">+500</button>
+                        <button type="button" class="chip water-chip" data-ml="750">+750</button>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <h2>Nutrition Today</h2>
+                    <div class="macro-row" data-metric="calories">
+                        <div class="macro-head">
+                            <span class="macro-name"><span class="dot"></span>Calories</span>
+                            <span class="macro-value"><span data-v>–</span> <span class="goal">/ <span data-g>–</span></span></span>
+                        </div>
+                        <div class="macro-bar"><div class="bar-fill"></div></div>
+                    </div>
+                    <div class="macro-row" data-metric="protein">
+                        <div class="macro-head">
+                            <span class="macro-name"><span class="dot"></span>Protein</span>
+                            <span class="macro-value"><span data-v>–</span>g <span class="goal">/ <span data-g>–</span>g</span></span>
+                        </div>
+                        <div class="macro-bar"><div class="bar-fill"></div></div>
+                    </div>
+                    <div class="macro-row" data-metric="fat">
+                        <div class="macro-head">
+                            <span class="macro-name"><span class="dot"></span>Fat</span>
+                            <span class="macro-value"><span data-v>–</span>g <span class="goal">/ <span data-g>–</span>g</span></span>
+                        </div>
+                        <div class="macro-bar"><div class="bar-fill"></div></div>
+                    </div>
+                    <div class="macro-row" data-metric="carbs">
+                        <div class="macro-head">
+                            <span class="macro-name"><span class="dot"></span>Carbs</span>
+                            <span class="macro-value"><span data-v>–</span>g <span class="goal">/ <span data-g>–</span>g</span></span>
+                        </div>
+                        <div class="macro-bar"><div class="bar-fill"></div></div>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <h2>Last 7 Days</h2>
+                    <div class="trend" id="trendChart"></div>
+                    <div class="trend-legend">
+                        <span><span class="dot water"></span>Water</span>
+                        <span><span class="dot cal"></span>Calories</span>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="/static/ui.js?v=16"></script>
+    <script src="/static/app.js?v=17"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stats - RITA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=15">
+</head>
+<body class="app-page">
+    <div class="aurora"><span></span><span></span><span></span></div>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title"><span data-logo></span> rita</h1>
+                <div class="header-actions">
+                    <div class="user-info">
+                        <a href="/app" class="btn-logout">Chat</a>
+                        <a href="/account" class="btn-logout">Settings</a>
+                        <button type="button" id="logoutButton" class="btn-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="stats-page">
+                <div class="summary-grid" id="summaryGrid">
+                    <div class="summary-card"><div class="summary-value" id="sumStreak">–</div><div class="summary-label">🔥 day streak</div></div>
+                    <div class="summary-card"><div class="summary-value" id="sumGoalDays">–</div><div class="summary-label">days water goal met</div></div>
+                    <div class="summary-card"><div class="summary-value" id="sumAvgWater">–</div><div class="summary-label">avg water / day</div></div>
+                    <div class="summary-card"><div class="summary-value" id="sumAvgCal">–</div><div class="summary-label">avg calories / day</div></div>
+                    <div class="summary-card"><div class="summary-value" id="sumAvgProtein">–</div><div class="summary-label">avg protein / day</div></div>
+                    <div class="summary-card"><div class="summary-value" id="sumBestDay">–</div><div class="summary-label">best water day</div></div>
+                </div>
+
+                <div class="stats-card">
+                    <div class="card-head">
+                        <h2>History</h2>
+                        <div class="range-toggle" id="rangeToggle">
+                            <button type="button" class="chip" data-range="7">7d</button>
+                            <button type="button" class="chip" data-range="14">14d</button>
+                            <button type="button" class="chip active" data-range="30">30d</button>
+                        </div>
+                    </div>
+                    <div class="trend trend-big" id="bigChart"></div>
+                    <div class="trend-legend">
+                        <span><span class="dot water"></span>Water</span>
+                        <span><span class="dot cal"></span>Calories</span>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <h2>Averages vs Goals <span class="card-sub" id="avgWindowLabel">(last 30 days with logs)</span></h2>
+                    <div class="macro-row" data-metric="calories">
+                        <div class="macro-head">
+                            <span class="macro-name"><span class="dot"></span>Calories</span>
+                            <span class="macro-value"><span data-v>–</span> <span class="goal">/ <span data-g>–</span></span></span>
+                        </div>
+                        <div class="macro-bar"><div class="bar-fill"></div></div>
+                    </div>
+                    <div class="macro-row" data-metric="protein">
+                        <div class="macro-head">
+                            <span class="macro-name"><span class="dot"></span>Protein</span>
+                            <span class="macro-value"><span data-v>–</span>g <span class="goal">/ <span data-g>–</span>g</span></span>
+                        </div>
+                        <div class="macro-bar"><div class="bar-fill"></div></div>
+                    </div>
+                    <div class="macro-row" data-metric="fat">
+                        <div class="macro-head">
+                            <span class="macro-name"><span class="dot"></span>Fat</span>
+                            <span class="macro-value"><span data-v>–</span>g <span class="goal">/ <span data-g>–</span>g</span></span>
+                        </div>
+                        <div class="macro-bar"><div class="bar-fill"></div></div>
+                    </div>
+                    <div class="macro-row" data-metric="carbs">
+                        <div class="macro-head">
+                            <span class="macro-name"><span class="dot"></span>Carbs</span>
+                            <span class="macro-value"><span data-v>–</span>g <span class="goal">/ <span data-g>–</span>g</span></span>
+                        </div>
+                        <div class="macro-bar"><div class="bar-fill"></div></div>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <h2>Personalize</h2>
+                    <div class="personalize-row">
+                        <span class="personalize-label">Accent color</span>
+                        <div class="swatches" id="accentSwatches"></div>
+                    </div>
+                    <div class="personalize-row">
+                        <span class="personalize-label">Quick-add buttons (ml)</span>
+                        <div class="quickadd-edit" id="quickAddEdit">
+                            <input type="number" min="50" max="2000" step="50">
+                            <input type="number" min="50" max="2000" step="50">
+                            <input type="number" min="50" max="2000" step="50">
+                            <button type="button" id="saveQuickAdd" class="btn-primary btn-small">Save</button>
+                        </div>
+                    </div>
+                    <p class="personalize-hint" id="personalizeHint">Saved on this device.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/ui.js?v=15"></script>
+    <script src="/static/stats.js?v=15"></script>
+</body>
+</html>
